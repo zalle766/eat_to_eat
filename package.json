@@ -1,0 +1,36 @@
+{
+  "name": "eattoeat",
+  "version": "1.0.0",
+  "description": "Eat to Eat - Food Delivery App",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && php artisan serve",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "install:backend": "cd backend && composer install",
+    "install:frontend": "cd frontend && npm install",
+    "setup": "npm run install:all && npm run setup:backend && npm run setup:frontend",
+    "setup:backend": "cd backend && cp .env.example .env && php artisan key:generate && php artisan migrate && php artisan db:seed",
+    "setup:frontend": "cd frontend && cp .env.example .env",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build",
+    "docker:logs": "docker-compose logs -f",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && php artisan test",
+    "test:frontend": "cd frontend && npm test"
+  },
+  "keywords": [
+    "food-delivery",
+    "laravel",
+    "react",
+    "php",
+    "javascript"
+  ],
+  "author": "Eat to Eat Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
